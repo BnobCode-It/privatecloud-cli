@@ -73,6 +73,7 @@ func runOIDCURLTest(t *testing.T, tc oidcURLTestCase) {
 		assert.Panics(t, func() {
 			tc.envConfig.OIDCURL()
 		})
+
 		return
 	}
 
@@ -275,6 +276,7 @@ spec:
       projectID: test-project
       projectNumber: "123456789"
 `
+
 		return createTempFile(t, content)
 	}
 }
@@ -282,6 +284,7 @@ spec:
 func createInvalidYAMLFile(t *testing.T) func() (string, func()) {
 	return func() (string, func()) {
 		content := `invalid yaml content`
+
 		return createTempFile(t, content)
 	}
 }
