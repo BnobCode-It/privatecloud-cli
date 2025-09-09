@@ -14,9 +14,9 @@ func TestErrWithChangelog_Error(t *testing.T) {
 	changelog := diff.Changelog{
 		{Type: "create", Path: []string{"test"}},
 	}
-	
+
 	err := NewErrWithChangelog(baseErr, changelog)
-	
+
 	assert.Contains(t, err.Error(), "base error")
 	assert.Contains(t, err.Error(), "create")
 }
@@ -217,37 +217,44 @@ func TestUnsupportedCloud_Error(t *testing.T) {
 
 func TestErrorTypes(t *testing.T) {
 	t.Run("ErrWithChangelog implements error", func(t *testing.T) {
-		var err error = NewErrWithChangelog(errors.New("test"), diff.Changelog{})
+		err := NewErrWithChangelog(errors.New("test"), diff.Changelog{})
+
 		assert.NotNil(t, err)
 	})
 
 	t.Run("EnvVarIsNotSetOrEmpty implements error", func(t *testing.T) {
-		var err error = NewEnvVarIsNotSetOrEmpty("TEST")
+		err := NewEnvVarIsNotSetOrEmpty("TEST")
+
 		assert.NotNil(t, err)
 	})
 
 	t.Run("KeyExpectedGot implements error", func(t *testing.T) {
-		var err error = NewKeyExpectedGot("key", "expected", "got")
+		err := NewKeyExpectedGot("key", "expected", "got")
+
 		assert.NotNil(t, err)
 	})
 
 	t.Run("KeysEmpty implements error", func(t *testing.T) {
-		var err error = NewKeysEmpty([]string{"key"})
+		err := NewKeysEmpty([]string{"key"})
+
 		assert.NotNil(t, err)
 	})
 
 	t.Run("KeysMissing implements error", func(t *testing.T) {
-		var err error = NewKeysMissing([]string{"key"})
+		err := NewKeysMissing([]string{"key"})
+
 		assert.NotNil(t, err)
 	})
 
 	t.Run("RoleMissingPermissions implements error", func(t *testing.T) {
-		var err error = NewRoleMissingPermissions([]string{"permission"})
+		err := NewRoleMissingPermissions([]string{"permission"})
+
 		assert.NotNil(t, err)
 	})
 
 	t.Run("UnsupportedCloud implements error", func(t *testing.T) {
-		var err error = NewUnsupportedCloud(cloud.AWS)
+		err := NewUnsupportedCloud(cloud.AWS)
+
 		assert.NotNil(t, err)
 	})
 }

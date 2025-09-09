@@ -142,7 +142,7 @@ func TestKeysNotEmpty(t *testing.T) {
 func TestKeysNotEmpty_IntValues(t *testing.T) {
 	input := map[string]int{"key1": 1, "key2": 0, "key3": 42}
 	keys := []string{"key1", "key2", "key3"}
-	
+
 	notEmpty, emptyKeys := KeysNotEmpty(input, keys)
 	assert.False(t, notEmpty)
 	assert.Equal(t, []string{"key2"}, emptyKeys)

@@ -7,13 +7,16 @@ import (
 )
 
 func TestArgAsType(t *testing.T) {
-	testCases := []struct {
-		name      string
-		args      []any
-		index     int
-		wantPanic bool
-		expected  any
-	}{
+	testCases := getArgAsTypeTestCases()
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			runArgAsTypeTest(t, tc)
+		})
+	}
+}
+
+func getArgAsTypeTestCases() []argAsTypeTestCase {
+	return []argAsTypeTestCase{
 		{
 			name:     "Valid string conversion",
 			args:     []any{"hello", 42, true},
@@ -51,53 +54,72 @@ func TestArgAsType(t *testing.T) {
 			wantPanic: true,
 		},
 		{
-			name:     "Empty args slice",
-			args:     []any{},
-			index:    0,
+			name:      "Empty args slice",
+			args:      []any{},
+			index:     0,
 			wantPanic: true,
 		},
 	}
+}
 
-	for _, tc := range testCases {
-		t.Run(tc.name, func(t *testing.T) {
-			if tc.wantPanic {
-				assert.Panics(t, func() {
-					switch tc.expected.(type) {
-					case string:
-						ArgAsType[string](tc.args, tc.index)
-					case int:
-						ArgAsType[int](tc.args, tc.index)
-					case bool:
-						ArgAsType[bool](tc.args, tc.index)
-					default:
-						ArgAsType[int](tc.args, tc.index)
-					}
-				})
-				return
-			}
+type argAsTypeTestCase struct {
+	name      string
+	args      []any
+	index     int
+	wantPanic bool
+	expected  any
+}
 
-			switch expected := tc.expected.(type) {
-			case string:
-				result := ArgAsType[string](tc.args, tc.index)
-				assert.Equal(t, expected, result)
-			case int:
-				result := ArgAsType[int](tc.args, tc.index)
-				assert.Equal(t, expected, result)
-			case bool:
-				result := ArgAsType[bool](tc.args, tc.index)
-				assert.Equal(t, expected, result)
-			}
+func runArgAsTypeTest(t *testing.T, tc argAsTypeTestCase) {
+	if tc.wantPanic {
+		assert.Panics(t, func() {
+			runArgAsTypePanicTest(tc)
 		})
+
+		return
+	}
+
+	runArgAsTypeSuccessTest(t, tc)
+}
+
+func runArgAsTypePanicTest(tc argAsTypeTestCase) {
+	switch tc.expected.(type) {
+	case string:
+		ArgAsType[string](tc.args, tc.index)
+	case int:
+		ArgAsType[int](tc.args, tc.index)
+	case bool:
+		ArgAsType[bool](tc.args, tc.index)
+	default:
+		ArgAsType[int](tc.args, tc.index)
+	}
+}
+
+func runArgAsTypeSuccessTest(t *testing.T, tc argAsTypeTestCase) {
+	switch expected := tc.expected.(type) {
+	case string:
+		result := ArgAsType[string](tc.args, tc.index)
+		assert.Equal(t, expected, result)
+	case int:
+		result := ArgAsType[int](tc.args, tc.index)
+		assert.Equal(t, expected, result)
+	case bool:
+		result := ArgAsType[bool](tc.args, tc.index)
+		assert.Equal(t, expected, result)
 	}
 }
 
 func TestArgsAsType(t *testing.T) {
-	testCases := []struct {
-		name      string
-		args      []any
-		wantPanic bool
-		expected  any
-	}{
+	testCases := getArgsAsTypeTestCases()
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			runArgsAsTypeTest(t, tc)
+		})
+	}
+}
+
+func getArgsAsTypeTestCases() []argsAsTypeTestCase {
+	return []argsAsTypeTestCase{
 		{
 			name:     "All strings",
 			args:     []any{"hello", "world", "test"},
@@ -129,28 +151,34 @@ func TestArgsAsType(t *testing.T) {
 			wantPanic: true,
 		},
 	}
+}
 
-	for _, tc := range testCases {
-		t.Run(tc.name, func(t *testing.T) {
-			if tc.wantPanic {
-				assert.Panics(t, func() {
-					ArgsAsType[int](tc.args)
-				})
-				return
-			}
+type argsAsTypeTestCase struct {
+	name      string
+	args      []any
+	wantPanic bool
+	expected  any
+}
 
-			switch expected := tc.expected.(type) {
-			case []string:
-				result := ArgsAsType[string](tc.args)
-				assert.Equal(t, expected, result)
-			case []int:
-				result := ArgsAsType[int](tc.args)
-				assert.Equal(t, expected, result)
-			case []bool:
-				result := ArgsAsType[bool](tc.args)
-				assert.Equal(t, expected, result)
-			}
+func runArgsAsTypeTest(t *testing.T, tc argsAsTypeTestCase) {
+	if tc.wantPanic {
+		assert.Panics(t, func() {
+			ArgsAsType[int](tc.args)
 		})
+
+		return
+	}
+
+	switch expected := tc.expected.(type) {
+	case []string:
+		result := ArgsAsType[string](tc.args)
+		assert.Equal(t, expected, result)
+	case []int:
+		result := ArgsAsType[int](tc.args)
+		assert.Equal(t, expected, result)
+	case []bool:
+		result := ArgsAsType[bool](tc.args)
+		assert.Equal(t, expected, result)
 	}
 }
 
