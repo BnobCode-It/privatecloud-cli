@@ -98,7 +98,7 @@ installation process, such as `step1.yaml`, `step2.yaml`, and `step3.yaml`.
 
 ## Development
 
-### Prerequisites
+### Development Prerequisites
 
 - [Go](https://golang.org/doc/install) 1.21+
 - [Task](https://taskfile.dev/installation/) 3.x
