@@ -4,4 +4,5 @@ set -euox pipefail
 
 go mod tidy
 
-go test -json ./...
+go test -coverprofile=coverage.out ./...
+go tool cover -func=coverage.out
