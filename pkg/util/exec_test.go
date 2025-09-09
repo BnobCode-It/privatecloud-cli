@@ -38,10 +38,11 @@ func TestExec(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			logger := log.New(bytes.NewBuffer(nil))
+
 			var buf bytes.Buffer
-			
+
 			err := Exec(logger, &buf, tc.command, tc.args...)
-			
+
 			if tc.wantErr {
 				assert.Error(t, err)
 			} else {

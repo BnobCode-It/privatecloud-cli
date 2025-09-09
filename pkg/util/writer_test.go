@@ -34,7 +34,7 @@ func TestLogDebugWriter(t *testing.T) {
 			writer := LogDebugWriter{
 				Logger: logger,
 			}
-			
+
 			n, err := writer.Write([]byte(tc.input))
 			assert.NoError(t, err)
 			assert.Equal(t, len(tc.input), n)
@@ -68,7 +68,7 @@ func TestLogErrorWriter(t *testing.T) {
 			writer := LogErrorWriter{
 				Logger: logger,
 			}
-			
+
 			n, err := writer.Write([]byte(tc.input))
 			assert.NoError(t, err)
 			assert.Equal(t, len(tc.input), n)

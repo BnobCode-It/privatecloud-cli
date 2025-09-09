@@ -63,7 +63,7 @@ func TestRefErr(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			ptr, err := RefErr(tc.input, tc.err)
-			
+
 			if tc.wantPtr {
 				assert.NoError(t, err)
 				assert.NotNil(t, ptr)
@@ -167,11 +167,12 @@ func TestDerefErr(t *testing.T) {
 				assert.Panics(t, func() {
 					switch ptr := tc.input.(type) {
 					case *string:
-						DerefErr(ptr, tc.inputErr)
+						_, _ = DerefErr(ptr, tc.inputErr)
 					case *int:
-						DerefErr(ptr, tc.inputErr)
+						_, _ = DerefErr(ptr, tc.inputErr)
 					}
 				})
+
 				return
 			}
 

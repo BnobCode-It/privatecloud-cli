@@ -51,8 +51,9 @@ func TestUnwrapValErr(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.wantPanic {
 				assert.Panics(t, func() {
-					UnwrapValErr[string](tc.input, tc.inputErr)
+					_, _ = UnwrapValErr[string](tc.input, tc.inputErr)
 				})
+
 				return
 			}
 
@@ -83,7 +84,7 @@ func TestConvertSliceErr(t *testing.T) {
 			if tc.wantPanic {
 				assert.Panics(t, func() {
 					input := []string{"hello", "world"}
-					ConvertSliceErr[string, int](input, nil)
+					_, _ = ConvertSliceErr[string, int](input, nil)
 				})
 			} else {
 				input := []int{1, 2, 3}
@@ -123,8 +124,9 @@ func TestFirstVal(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.wantPanic {
 				assert.Panics(t, func() {
-					FirstVal(tc.input)
+					_ = FirstVal(tc.input)
 				})
+
 				return
 			}
 
@@ -172,8 +174,9 @@ func TestFirstValErr(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.wantPanic {
 				assert.Panics(t, func() {
-					FirstValErr(tc.input, tc.inputErr)
+					_, _ = FirstValErr(tc.input, tc.inputErr)
 				})
+
 				return
 			}
 
