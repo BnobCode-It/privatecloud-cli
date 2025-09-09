@@ -35,3 +35,9 @@ jobs:
           version: 3.x
 
       - run: task ci-test
+
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v3
+        with:
+          file: ./coverage.out
+          fail_ci_if_error: false

@@ -1,5 +1,9 @@
 # privatecloud-cli
 
+[![Test](https://github.com/AlphaSense-Engineering/privatecloud-cli/actions/workflows/test.yaml/badge.svg)](https://github.com/AlphaSense-Engineering/privatecloud-cli/actions/workflows/test.yaml)
+[![Lint](https://github.com/AlphaSense-Engineering/privatecloud-cli/actions/workflows/lint.yaml/badge.svg)](https://github.com/AlphaSense-Engineering/privatecloud-cli/actions/workflows/lint.yaml)
+[![codecov](https://codecov.io/gh/AlphaSense-Engineering/privatecloud-cli/branch/main/graph/badge.svg)](https://codecov.io/gh/AlphaSense-Engineering/privatecloud-cli)
+
 The `privatecloud-cli` is a tool designed to facilitate the management of AlphaSense Enterprise Intelligence Private Cloud environments.
 
 For simplicity, AlphaSense Enterprise Intelligence Private Cloud will be referred to as Private Cloud.
@@ -91,6 +95,40 @@ The `[<secrets_file>]` is optional and could be replaced with the path to the se
 
 The `<first_step_file>`, `<second_step_file>`, and `<third_step_file>` should be replaced with the path to the first, second, and third step YAML files in the
 installation process, such as `step1.yaml`, `step2.yaml`, and `step3.yaml`.
+
+## Development
+
+### Development Prerequisites
+
+- [Go](https://golang.org/doc/install) 1.21+
+- [Task](https://taskfile.dev/installation/) 3.x
+- [Docker](https://docs.docker.com/get-docker/)
+
+### Testing
+
+```bash
+task ci-test
+```
+
+### Test Coverage
+
+Generate coverage reports locally:
+
+```bash
+# Run tests with coverage report
+task coverage
+
+# Generate HTML coverage report
+task coverage-html
+```
+
+The HTML coverage report will be generated as `coverage.html` in the project root.
+
+### Linting
+
+```bash
+task ci-lint
+```
 
 ## Contributing
 
